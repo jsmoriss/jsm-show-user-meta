@@ -51,7 +51,7 @@ if ( ! class_exists( 'JsmSum' ) ) {
 			add_action( 'init', array( $this, 'init_objects' ) );
 		}
 
-		public static function &get_instance() {
+		public static function get_instance() {
 
 			if ( null === self::$instance ) {
 

@@ -15,7 +15,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 	require_once dirname( __FILE__ ) . '/util.php';
 }
 
-If ( ! class_exists( 'SucomUtilOptions' ) ) {
+if ( ! class_exists( 'SucomUtilOptions' ) ) {
 
 	class SucomUtilOptions extends SucomUtil {
 
@@ -39,19 +39,22 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 		 */
 		public static function get_opts_begin( array $opts, $str ) {
 
-			$found = array();
+			$found_opts = array();
 
-			if ( ! is_string( $str ) ) return $found;
+			if ( ! is_string( $str ) || '' === $str ) {
+
+				return $found_opts;
+			}
 
 			foreach ( $opts as $key => $value ) {
 
 				if ( 0 === strpos( $key, $str ) ) {
 
-					$found[ $key ] = $value;
+					$found_opts[ $key ] = $value;
 				}
 			}
 
-			return $found;
+			return $found_opts;
 		}
 
 		public static function get_opts_hm_tz( array $opts, $key_hm, $key_tz = '' ) {
@@ -127,7 +130,7 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 				 * The default language for the WordPress site may have changed in the past, so if we're using the
 				 * default, check for a locale version of the default language.
 				 */
-				if ( isset( $opts[ $key_locale ] ) ) {
+				if ( is_array( $opts ) && isset( $opts[ $key_locale ] ) ) {
 
 					return $key_locale;
 				}
@@ -141,7 +144,7 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 		/*
 		 * Returns a localized option value or null.
 		 *
-		 * Note that for non-existing keys or empty value strings, this methods returns the default non-localized value.
+		 * Note that for non-existing keys or empty value strings, this method returns the default non-localized value.
 		 *
 		 * $mixed = 'default' | 'current' | post ID | $mod array
 		 */
@@ -164,7 +167,7 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 
 					/*
 					 * If the $key_locale value is an empty string, and $key_default does not exist, then
-					 * return the emty string.
+					 * return the empty string.
 					 */
 					return isset( $opts[ $key_default ] ) ? $opts[ $key_default ] : $value;
 				}

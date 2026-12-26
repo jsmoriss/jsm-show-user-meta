@@ -65,15 +65,16 @@ if ( ! class_exists( 'SucomUtilMetabox' ) ) {
 
 				if ( $can_delete ) {
 
-					$onclick_js = 'sucomDeleteMeta' .
-						'( \'' . $metabox_id .		// Already sanitized.
-						'\', \'' . $obj_id .		// Already sanitized.
-						'\', \'' . $meta_key .		// Already sanitized.
-						'\', \'' . $admin_l10n .	// Already sanitized.
+					$escaped_js = 'sucomDeleteMeta' .
+						'( \'' . esc_js( $metabox_id ) .	// Already sanitized.
+						'\', \'' . esc_js( $obj_id ) .		// Already sanitized.
+						'\', \'' . esc_js( $meta_key ) .	// Already sanitized.
+						'\', \'' . esc_js( $admin_l10n ) .	// Already sanitized.
 						'\' );';
 
 					$metabox_html .= '<td class="del-column">';
-					$metabox_html .= $is_added_meta ? '' : '<span class="' . $del_icon_class . '" onclick="' . $onclick_js . '"></span>';
+					$metabox_html .= $is_added_meta ? '' : '<span class="' . esc_attr( $del_icon_class ) . '" ' .
+						'onclick="' . $escaped_js . '"></span>';	// Using esc_attr() on $escaped_js will encode the single quotes (not good).
 					$metabox_html .= '</td>';
 				}
 
@@ -159,7 +160,7 @@ if ( ! class_exists( 'SucomUtilMetabox' ) ) {
 
 			$custom_style_css = self::minify_css( $custom_style_css, $metabox_id );
 
-			return '<style type="text/css">' . $custom_style_css . '</style>';
+			return '<style>' . $custom_style_css . '</style>';
 		}
 	}
 }

@@ -82,6 +82,20 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 4.10.0-rc.1 (2026/12/26)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* Update for common libraries.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33.
+	* WordPress v6.0.
+
 **Version 4.9.2 (2026/11/25)**
 
 * **New Features**
@@ -125,6 +139,10 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WordPress v6.0.
 
 == Upgrade Notice ==
+
+= 4.10.0-rc.1 =
+
+(2026/12/26) Update for common libraries.
 
 = 4.9.2 =
 

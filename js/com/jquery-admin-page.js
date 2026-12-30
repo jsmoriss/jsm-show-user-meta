@@ -70,7 +70,7 @@ function sucomEditorPostbox( pluginId, adminPageL10n, postId ) {
 			action: ajax_action_update_postbox,
 			post_id: postId,
 			_ajax_nonce: cfg._ajax_nonce,
-		}
+		};
 
 		jQuery.post( ajaxurl, ajaxData, function( html ) {
 
@@ -103,6 +103,12 @@ function sucomBlockEditorNotices( pluginId, adminPageL10n ) {
 
 		return;
 
+	} else if ( ! cfg._toolbar_notice_types ) {
+
+		console.error( 'sucomBlockEditorNotices: missing _toolbar_notice_types' );
+
+		return;
+
 	} else if ( ! ajaxActions.get_notices_json ) {
 
 		console.error( 'sucomBlockEditorNotices: missing _ajax_actions get_notices_json' );
@@ -114,8 +120,8 @@ function sucomBlockEditorNotices( pluginId, adminPageL10n ) {
 		action: ajaxActions.get_notices_json,
 		context: 'block_editor',
 		_ajax_nonce: cfg._ajax_nonce,
-		_exclude_types: cfg[ '_toolbar_notice_types' ],	// Exclude the toolbar notice types.
-	}
+		_exclude_types: cfg._toolbar_notice_types,	// Exclude the toolbar notice types.
+	};
 
 	jQuery.getJSON( ajaxurl, ajaxData, function( data ) {
 
@@ -212,13 +218,15 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 		return;
 
-	} else if ( ! ajaxActions.get_notices_json ) {
+	} else if ( ! cfg._toolbar_notice_types ) {	// No toolbar notice types to get.
 
-		console.error( 'sucomToolbarNotices: missing _ajax_actions get_notices_json' );
+		console.error( 'sucomToolbarNotices: missing _toolbar_notice_types' );
 
 		return;
 
-	} else if ( ! cfg[ '_toolbar_notice_types' ] ) {	// No toolbar notice types to get.
+	} else if ( ! ajaxActions.get_notices_json ) {
+
+		console.error( 'sucomToolbarNotices: missing _ajax_actions get_notices_json' );
 
 		return;
 	}
@@ -231,8 +239,8 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 		action: ajaxActions.get_notices_json,
 		context: 'toolbar_notices',
 		_ajax_nonce: cfg._ajax_nonce,
-		_notice_types: cfg[ '_toolbar_notice_types' ],
-	}
+		_notice_types: cfg._toolbar_notice_types,
+	};
 
 	jQuery( menuItem ).show();
 
@@ -240,15 +248,15 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 		var noticeHtml       = '';
 		var noticeText       = '';
-		var noticeTextId     = cfg[ '_notice_text_id' ];
+		var noticeTextId     = cfg._notice_text_id;
 		var noticeStatus     = '';
 		var noticeTotalCount = 0;
 		var noticeTypeCount  = {};
 		var noticeTime       = -1;
-		var noticeTimeouts   = cfg[ '_toolbar_notice_timeout' ];
-		var noNoticesHtml    = cfg[ '_no_notices_html' ];
-		var copyNoticesHtml  = cfg[ '_copy_notices_html' ];
-		//var countMsgsTransl  = cfg[ '_count_msgs_transl' ];
+		var noticeTimeouts   = cfg._toolbar_notice_timeout;
+		var noNoticesHtml    = cfg._no_notices_html;
+		var copyNoticesHtml  = cfg._copy_notices_html;
+		//var countMsgsTransl  = cfg._count_msgs_transl;
 
 		jQuery.each( data, function( noticeType ) {
 
@@ -400,7 +408,7 @@ function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 		action: ajaxActions.get_validate_submenu,
 		post_id: postId,
 		_ajax_nonce: cfg._ajax_nonce,
-	}
+	};
 
 	jQuery.post( ajaxurl, ajaxData, function( html ) {
 
@@ -438,7 +446,7 @@ function sucomDeleteMeta( metaType, objId, metaKey, adminPageL10n ) {
 		obj_id: objId,
 		meta_key: metaKey,
 		_ajax_nonce: cfg._ajax_nonce,
-	}
+	};
 
 	jQuery.post( ajaxurl, ajaxData, function( table_row_id ) {
 
@@ -448,9 +456,9 @@ function sucomDeleteMeta( metaType, objId, metaKey, adminPageL10n ) {
 
 			jQuery( '#' + table_row_id ).hide();
 
-		} else if ( cfg[ '_del_failed_transl' ] ) {
+		} else if ( cfg._del_failed_transl ) {
 
-			var failed_msg = cfg[ '_del_failed_transl' ].formatUnicorn( objId, metaKey );
+			var failed_msg = cfg._del_failed_transl.formatUnicorn( objId, metaKey );
 
 			alert( failed_msg );
 		}
@@ -472,11 +480,19 @@ function sucomCopyById( cssId, adminPageL10n ) {
 
 		var copyClipboardTransl = cfg._copy_clipboard_transl;
 		var elem                = document.getElementById( cssId );
-		var elemVal             = elem.value;	// Check for input field value first, then container content.
+
+		if ( ! elem ) { 
+		
+			console.error( 'sucomCopyById: element not found #' + cssId ); 
+
+			return false;
+		}
+
+		var elemVal = elem.value;	// Check for input field value first, then container content.
 
 		if ( 'undefined' === typeof elemVal ) {
 
-			elemVal = elem.textContent;
+			elemVal = elem.textContent || '';
 		}
 
 		var target = document.createElement( 'textarea' );
@@ -583,7 +599,7 @@ function sucomTextLen( containerId, adminPageL10n ) {
 			'_req_len_transl': '{0} of {1} characters recommended',
 			'_max_len_transl': '{0} of {1} characters maximum',
 			'_len_transl'    : '{0} characters',
-		}
+		};
 	}
 
 	var container  = jQuery( '#' + containerId );
@@ -640,7 +656,7 @@ function sucomTextLen( containerId, adminPageL10n ) {
 
 			char_limit = min_len;
 
-			msg_transl = cfg[ '_min_len_transl' ];
+			msg_transl = cfg._min_len_transl;
 
 		} else {
 
@@ -649,16 +665,16 @@ function sucomTextLen( containerId, adminPageL10n ) {
 				char_limit = String( min_len ) + '-' + String( max_len );
 			}
 
-			msg_transl = cfg[ '_req_len_transl' ];
+			msg_transl = cfg._req_len_transl;
 		}
 
 	} else if ( max_len ) {
 
-		msg_transl = cfg[ '_max_len_transl' ];
+		msg_transl = cfg._max_len_transl;
 
 	} else {
 
-		msg_transl = cfg[ '_len_transl' ];
+		msg_transl = cfg._len_transl;
 	}
 
 	/*
@@ -718,7 +734,6 @@ function sucomTextLenClean( str ) {
 	}
 
 	try {
-
 		str = str.replace( /<\/?[^>]+>/g, '' );
 		str = str.replace( /\[(.+?)\](.+?\[\/\\1\])?/, '' );
 
@@ -751,5 +766,5 @@ String.prototype.formatUnicorn = function() {
 	}
 
 	return str;
-}
+};
 

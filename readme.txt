@@ -82,7 +82,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 4.11.0-dev.2 (2026/12/30)**
+**Version 4.11.0-rc.1 (2026/12/30)**
 
 * **New Features**
 	* None.
@@ -154,7 +154,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 4.11.0-dev.2 =
+= 4.11.0-rc.1 =
 
 (2026/12/30) Updated jQuery code for future jQuery v4 compatibility.
 
